@@ -63,3 +63,10 @@ An incremental clicker game where players accumulate currency by clicking and pu
 - Implemented JSON stringify experiment to test round-trip value retention
 - Logged results to console
 - Linked `data.js` in `index.html`
+
+## Week 10
+- Added additional placeholder collection items to `index.html`
+- Modified `styles.css` to use CSS Grid instead of Flexbox
+- Added universal sizing variables in `styles.css`
+I chose grid instead of flexbox for my `.game-interface` container because the clicker game item cards are going to benefit from a real two dimensional layout that automatically and cleanly align. I used `grid-template-columns repeat auto-fit, minmax(280px, 1fr)` to allow the cards to responsively wrap on different screens without the possibility of flex-item having issues due to specific quirks.
+

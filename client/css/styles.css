@@ -5,6 +5,12 @@
     --color-border: darkgray;
     --color-text: darkslategray;
     --color-accent: lightslategray;
+    
+    /* Spacing vars */
+    --space-xs: 5px;
+    --space-sm: 10px;
+    --space-md: 20px;
+    --space-lg: 30px;
 }
 
 /* // Base Styles // */
@@ -36,7 +42,7 @@ a:active {
 
 /* // Header and Navigation Styles // */
 .site-header {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-md);
 }
 
 .nav-list {
@@ -44,7 +50,7 @@ a:active {
   flex-wrap: wrap;
   align-items: center;   
   list-style: none;       
-  gap: 10px;              
+  gap: var(--space-sm);              
   padding: 0;            
   margin: 0;              
 }
@@ -52,7 +58,7 @@ a:active {
 .nav-list a {
   text-decoration: none;  
   color: var(--color-accent);
-  padding: 5px;        
+  padding: var(--space-xs);        
 }
 
 .nav-list a:hover,
@@ -72,15 +78,15 @@ a:active {
   flex-wrap: wrap;
   align-items: center;    
   list-style: none;       
-  gap: 10px;              
+  gap: var(--space-sm);              
   padding: 0;    
-  margin: 10px 0 0 0;                    
+  margin: var(--space-sm) 0 0 0;                    
 }
 
 .footer-links a {
     color: var(--color-accent);
     font-size: 10px;
-    padding: 5px;
+    padding: var(--space-xs);
 }
 
 .footer-links a:hover,
@@ -96,17 +102,16 @@ a:active {
 
 /* // Main Content Styles // */
 .game-interface {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+    align-items: stretch;
 }
 
 .item {
     border: 1px solid var(--color-border);
     background-color: var(--color-background-alt);
-    padding: 10px;
-    margin-bottom: 20px;
-    flex: 1 1 300px;
+    padding: var(--space-sm);
 }
 
 .item:hover {
@@ -133,14 +138,14 @@ a:active {
     gap: 15px;
     background-color: var(--color-background-alt);
     border: 1px solid var(--color-border);
-    padding: 20px;
-    margin-top: 20px;
+    padding: var(--space-md);
+    margin-top: var(--space-md);
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--space-xs);
 }
 
 .field label {
@@ -186,14 +191,14 @@ a:active {
 
 /* // Table Styles // */
 .data-summary {
-    margin-top: 30px;
+    margin-top: var(--space-lg);
 }
 
 .stats-table {
     width: 100%;
     max-width: 650px;
     border-collapse: collapse;
-    margin-top: 15px;
+    margin-top: var(--space-sm);
     font-size: 0.9rem;
 }
 
@@ -209,7 +214,7 @@ a:active {
 .stats-table td {
     font-family: monospace;
     border: 1px solid var(--color-border);
-    padding: 10px;
+    padding: var(--space-sm);
     text-align: left;
 }
 
@@ -222,6 +227,3 @@ a:active {
     background-color: var(--color-background-alt);
     font-weight: bold;
 }
-
-
-
