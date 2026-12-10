@@ -1,72 +1,57 @@
-# Infrastructure Clicker (InfraClicker)
+# InfraClicker
 
-An incremental clicker game where players accumulate currency by clicking and purchasing automated upgrades. As players earn currency, they unlock more powerful "generators" and other upgrades that increase cashflow over time. However, the game becomes more complex for the player to manage over time. The app manages the shop inventory, player currency states, and various generators / upgrades that are active.
+This is my CITC 2375 semester project. InfraClicker is an incremental clicker game where players earn units by clicking generators, buying automated generators, and using temporary consumables.
 
-### Item Management
-* Type of items managed: Purchaseable Generators/Upgrades
-* Expected Item Fields: `id`, `name`, `category`, `description`, `baseCost`, `baseOutput`, `costMultiplier`
+## Features
+- Loads starter generators and consumables from the Express REST API
+- Working manual clickers, auto-generators (`setInterval` loop), and temporary boost consumables
+- Search bar and category filter (`all`, `generator`, `consumable`, `upgrade`)
+- Favorite items saved in browser `localStorage`
+- Navigation between Home, Store, About, and Add Item using React Router
+- Add Item form that sends a `POST /api/items` request and updates the page right away
 
-### Project Deployment
+## Technology
+- React, TypeScript, Vite, React Router
+- Node.js, Express
+- GitHub and Render (Static Site + Web Service)
 
-- GitHub Repository: https://github.com/Burlingamer/citc2375-semester-project/
-- Live Site: https://citc2375-iburlingame-project.onrender.com/
-- Project Topic: A progression-based clicker game with resource management.
+## Local Setup
 
-### Planned Data Model
-* Expected fields for every Infrastructure item:
-- `id`: Unique identifier for each item
-- `name`: Internal name for item
-- `category`: Infrastructure item category, ex. generator or consumable
-- `description`: Brief description of the item
-- `level`: The item's level in the game, determining its other stats
-- `baseCost`: The starting cost of the item for the player to acquire it
-- `unitYield`: The yield of the item at any given time
-- `cycleTime`: The interval at which the item applies its unitYield
-- `costMultiplier`: The cost multiplier for each subsequent upgrade of the item
-- `all-time yield`: The total unit yield of the item during the lifetime of the game
-* Some fields may change or others could be added.
+### Backend (`server`)
+```bash
+cd server
+npm install
+npm start
+```
+Runs on `http://localhost:3000`.
 
-## Project Progress
-### Week 3
-- Created a simple, universal stylesheet for the entire website.
-- Overall increased visual appeal of the website
-- Made Infrastructure items have dynamic sizing and inline behavior
-- Tweaked project description
+### Frontend (`client`)
+Open a second terminal:
+```bash
+cd client
+npm install
+npm run dev
+```
+Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
 
-### Week 4
-- Created universal color references in CSS stylesheet
-- Polished flexbox implementation across .index page
-- Small polishing details to CSS to ensure proper scaling
+## API Endpoints
 
-### Week 5
-- Created `add.html` with an Add Item form matching planned data model fields
-- Added user friendly labels and built-in validation attributes to form inputs
-- Added "Add Item" link to site nav bar on all pages
-- Added an Infrastructure specifications table to `about.html` using HTML table
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| GET | `/api/health` | Returns `{"status":"ok"}` with status 200 |
+| GET | `/api/items` | Returns all InfraClicker items as JSON |
+| GET | `/api/items/:id` | Returns one item by ID, or 404 if not found |
+| POST | `/api/items` | Creates a new item with a server-generated ID (status 201) |
+| PUT | `/api/items/:id` | Updates an existing item by ID (status 200, or 404 if not found) |
+| DELETE | `/api/items/:id` | Deletes an item by ID (status 200, or 404 if not found) |
 
-### Week 6
-- Created `app.js` with basic project level constants, a sample calculation, and sample if/else
-- Linked `app.js` to `index.html`
+Sample requests are in `server/api-tests.http`.
 
-## Week 7
-- Mild polish
-- Exam 1 Walkthrough Video
+## Deployment
+- **React Frontend (Render Static Site):** `https://dashboard.render.com/static/srv-da5nfnek1f9s7395r5ag`
+- **Express API (Render Web Service):** `https://infraclicker-api.onrender.com`
 
-## Week 8
-- Fall break
+In Render, `VITE_API_URL` is set on the Static Site to point to the deployed express API URL. Locally it defaults to `http://localhost:3000`.
 
-## Week 9
-- Created `data.js`
-- Added an array containing 6 generator objects
-- Added helper functions to retrieve items by ID and type.
-- Added array summary function
-- Implemented JSON stringify experiment to test round-trip value retention
-- Logged results to console
-- Linked `data.js` in `index.html`
-
-## Week 10
-- Added additional placeholder collection items to `index.html`
-- Modified `styles.css` to use CSS Grid instead of Flexbox
-- Added universal sizing variables in `styles.css`
-I chose grid instead of flexbox for my `.game-interface` container because the clicker game item cards are going to benefit from a real two dimensional layout that automatically and cleanly align. I used `grid-template-columns repeat auto-fit, minmax(280px, 1fr)` to allow the cards to responsively wrap on different screens without the possibility of flex-item having issues due to specific quirks.
-
+## Known Limitation
+The Express server stores items in an in-memory array instead of a database. Any items added, updated, or deleted through the API will reset back to the 6 starter items if the server restart
