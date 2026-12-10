@@ -21,23 +21,15 @@ body {
     padding-top: 2%;
     padding-bottom: 2%;
     background-color: var(--color-background);
+    color: var(--color-text);
 }
 
 p {
     max-width: 600px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-}
-
 a:hover {
     background-color: var(--color-background-hover);
-}
-
-a:active {
-    font-weight: bold;
 }
 
 /* // Header and Navigation Styles // */
@@ -89,15 +81,36 @@ a:active {
     padding: var(--space-xs);
 }
 
-.footer-links a:hover,
-.footer-links a:focus-visible {
-    color: var(--color-text);
-    background-color: var(--color-background-hover);
+.unit-counter {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background-alt);
+    padding: var(--space-sm);
+    margin-bottom: var(--space-md);
+    display: inline-block;
+    font-family: monospace;
 }
 
-.footer-links a:active {
-    font-weight: bold;
-    color: var(--color-text);
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.filter-bar input[type="text"],
+.filter-bar select {
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    background-color: white;
+    font-family: inherit;
+}
+
+.fav-filter {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
 }
 
 /* // Main Content Styles // */
@@ -118,14 +131,39 @@ a:active {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-.generator h3, .consumable h3 {
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item h3, .item p {
     font-family: monospace;
 }
 
-.generator p, .consumable p {
-    font-family: monospace;
+.card-buttons {
+    display: flex;
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0;
 }
-/* // Add Page and Form Content Styles // */
+
+.fav-btn, .card-buttons button {
+    padding: 5px 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.fav-btn.favorited {
+    background-color: var(--color-text);
+    color: var(--color-background);
+}
+
+.card-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 /* // Form Styles // */
 .add-content {
@@ -142,7 +180,7 @@ a:active {
     margin-top: var(--space-md);
 }
 
-.form-group {
+.field {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -165,13 +203,6 @@ a:active {
     color: var(--color-text);
 }
 
-.field input:focus-visible,
-.field select:focus-visible,
-.field textarea:focus-visible {
-    outline: 2px solid var(--color-text);
-    background-color: var(--color-background);
-}
-
 .submit-btn {
     align-self: flex-start;
     padding: 10px 20px;
@@ -183,10 +214,13 @@ a:active {
     cursor: pointer;
 }
 
-.submit-btn:hover,
-.submit-btn:focus-visible {
+.submit-btn:hover {
     background-color: var(--color-text);
-    outline: 2px solid var(--color-border);
+}
+
+.error-msg {
+    color: darkred;
+    font-weight: bold;
 }
 
 /* // Table Styles // */
@@ -226,4 +260,8 @@ a:active {
 .stats-table tbody th {
     background-color: var(--color-background-alt);
     font-weight: bold;
+}
+
+.page-footer {
+    margin-top: var(--space-lg);
 }
